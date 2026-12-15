@@ -1,0 +1,104 @@
+# ui
+
+much like the game zork, ui consists of only a command line interface
+
+# core structs & interfaces
+
+status {
+	hp: int
+	hunger: int
+	thirst: int
+}
+
+pos { y, x }
+
+person {
+	status: status
+	pos: pos
+	occupation: int
+	attitude: person -> int {-ive for hostile, +ive for friendly}
+	familiarity: person -> int {>= 0}
+	inventory: *[]
+}
+
+transmitter {
+	radius: int
+	level: int
+	send(msg)
+}
+
+//the core part
+//use bitmasking
+//to make life harder for players
+//player will input decimal numbers
+//each position has fixed meaning
+//dots for separation
+//scheme:
+//[food.water.medicine.ask-for-food.ask-for-water.ask-for-medicine etc..]
+//for example, player wants to let receiver know they have 10 amount of food
+//7 amount of water, but would not disclose the amount of medine:
+//and like to ask for 5 amount of medicine, they go:
+//10.7.-.-.-.5
+//the protocol applies for incoming messages
+//transmitter will put the message into binary code
+//why? it'd be cool!
+message: int
+
+## a bit of explanation...
+
+but we haven't seen how people form groups yet!
+grouping involves resource redistribution and geographical proximity
+one person or several will be in possession of most resources of the group
+they are in charge of distribution
+"attitude" correlates positively with the tendency to stay nearby someone
+for example, attitude[i][j in S] = large numbers, that means i has the tendency
+to stay close to people in S
+if i no longer belongs to the group, attitude[i][j in S] will be significantly reduced
+but what if i has a close friend in another group?
+whether one belongs to the group depends on their attitude towards THE KING, the representive
+of the group
+however naturally their attitude towards the rest of the group tend to be larger. otherwise they are
+probably being bullied. LOL
+we can make army, exiled government, mercenaries all work this way
+we got rid of the concept of group by introducing individual attitude, or intimacy
+
+# mechanism
+
+every transmitter gets a daily stamina of two
+
+sending costs two
+scanning costs one
+decoding costs one
+
+..or bind scanning and decoding
+since neither makes sense without the other
+
+so:
+
+sending costs one
+scanning&decoding costs one
+
+transmitter initially gets a stamina of one
+to get more stamina, one can either upgrade transmitter or possess extra as super rare resource
+
+scanning returns with a list of detected signals, honouring directions and frequencies
+
+decoding translates a selected message to english, somehow
+
+sending lets player compose a message and send to a certain direction
+
+both scanning and sending are limited within the radius of transmitter
+
+
+# npc
+
+i haven't considered this part, but it is of vital importance
+
+several perspectives could be, reaction to messages, messages to send and other decisions like moving base
+
+# main loop
+
+it is actually very simple
+
+for every day:
+player input[receive/send/overview/build/trade/recruit/disband/...]
