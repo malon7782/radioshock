@@ -1,0 +1,7 @@
+This document is simply meant to remind us of what we need to do in the future.
+
+1
+===
+初版中，用以指代独立个体的结构体并不存在。该结构体应当是第二版的首要目标之一，
+并挂载到'settlement'之下。在未来的开发中，settlement这一概念会彻底消失，族群的
+出现将会是完全涌现式的。
