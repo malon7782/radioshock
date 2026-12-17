@@ -21,15 +21,18 @@ type Radio struct {
 	Cost      int
 }
 
+// note that we haven't added Message member for Signals
+
 // objective
 type Signal struct {
-	ID         string
-	Frequency  float64
-	RawMessage *Message
+	ID        string
+	Pos       Pos
+	Frequency float64
+	Power     float64
+	// RawMessage *Message
 }
 
 // subjective
-// im confused by the IDs lol
 // ---
 // note: i'm seperating these two type of signals
 // because the way that a scanning process and a decoding
@@ -38,13 +41,15 @@ type Signal struct {
 type ScannedSignal struct {
 	ID        string
 	Frequency float64
-	Message   *Message
+	Angle     float64
+	Strength  float64
+	// Message   *Message
 }
 
 type DecodedSignal struct {
 	ID        string
 	Frequency float64
-	Message   *Message
+	// Message   *Message
 }
 
 //---
@@ -56,12 +61,16 @@ type Settlement struct {
 
 	Population int
 	SettledPop float64 // gradually appraoch Pop
-
-	Supplies int
-	Unrest   int
+	Supplies   int
+	Unrest     int
 
 	Radio     *Radio
 	Genarator *Genarator
+	PowerUsed int
+	Stamina   int
+
+	ScannedSignals []ScannedSignal
+	DecodedSignals []DecodedSignal
 }
 
 type World struct {
@@ -71,6 +80,7 @@ type World struct {
 
 	Player   *Settlement
 	Entities []*Settlement
+	Signals  []*Signal
 
 	CAActived bool // CA for central antenna
 
