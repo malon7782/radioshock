@@ -1,5 +1,12 @@
 package main
 
+type MsgType int
+const (
+	MsgTypeRaw MsgType = iota
+	MsgTypeScanned
+	MsgTypeDecoded
+)
+
 type Pos struct {
 	Y, X int
 }
@@ -21,7 +28,10 @@ type Radio struct {
 	Cost      int
 }
 
-// note that we haven't added Message member for Signals
+type Message struct {
+	Type MsgType
+	Msg string
+}
 
 // objective
 type Signal struct {
@@ -29,7 +39,7 @@ type Signal struct {
 	Pos       Pos
 	Frequency float64
 	Power     float64
-	// RawMessage *Message
+	RawMessage *Message
 }
 
 // subjective
@@ -43,13 +53,13 @@ type ScannedSignal struct {
 	Frequency float64
 	Angle     float64
 	Strength  float64
-	// Message   *Message
+	Message   *Message
 }
 
 type DecodedSignal struct {
 	ID        string
 	Frequency float64
-	// Message   *Message
+	Message   *Message
 }
 
 //---
