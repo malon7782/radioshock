@@ -30,7 +30,17 @@ func HandleCommand(w *World, input string) {
 	}
 }
 
-func cmdScan(w *World) {}
+func cmdScan(w *World) {
+	scanned := RadioScan(w, w.Player)
+	
+	if len(scanned) == 0 {
+		fmt.Println("No signals detected")
+	} else {
+		for i, s := range(scanned) {
+			fmt.Print("%d: %s\n", i, s.RawMessage.Msg)
+		}
+	}
+}
 
 func cmdDecode(w *World, args []string) {}
 

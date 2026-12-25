@@ -26,6 +26,7 @@ type Radio struct {
 	ScanRange int
 	SendRange int
 	Cost      int
+	Signal    *Signal // set to nil if not sending
 }
 
 type Message struct {
