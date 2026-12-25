@@ -1,19 +1,61 @@
 package main
 
 func NewWorld() *World {
-	p := Settlement {
-		ID: "player",
-		Pos: Pos{100, 20},
-		Radio: &Radio {
+	p := Settlement{
+		ID:         "player",
+		Pos:        Pos{30, 20},
+		Population: 100,
+		Supplies:   100,
+		Radio: &Radio{
 			ScanRange: 2,
 		},
 	}
+	g := make([][]Tile, 100)
+	for i := range g {
+		g[i] = make([]Tile, 100)
+	}
 	return &World{
-		Day: 0,
-		Width: 200,
-		Height: 200,
-		Player: &p,
+		Day:      0,
+		Width:    100,
+		Height:   100,
+		Player:   &p,
+		Entities: []*Settlement{&p},
+		Grid:     g,
 	}
 }
 
-func (w *World) NextDay() { w.Day += 1 }
+func (w *World) NextDay() {
+	w.Day += 1
+
+	for _, s := range w.Entities {
+		tile := w.Grid[s.Pos.Y][s.Pos.X]
+		w.refreshSignal(s)
+		w.settlePopulation(s)
+		w.updateSupplies(s, tile)
+		w.updatePowerAndUnrest(s)
+		w.resetRadio(s)
+	}
+
+	w.checkGameOver()
+}
+
+func (w *World) refreshSignal(s *Settlement) {
+	s.Radio.Signal = nil // ^^
+}
+
+func (w *World) settlePopulation(s *Settlement) {}
+
+func (w *World) updateSupplies(s *Settlement, t Tile) {}
+
+func (w *World) updatePowerAndUnrest(s *Settlement) {}
+
+func (w *World) resetRadio(s *Settlement) {
+	s.PowerUsed = 0
+	s.Stamina = 2
+}
+
+func (w *World) checkGameOver() {
+	if w.Player.Supplies <= 0 || w.Player.Population <= 0 {
+		w.GameOver = true
+	}
+}

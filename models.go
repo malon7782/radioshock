@@ -1,6 +1,7 @@
 package main
 
 type MsgType int
+
 const (
 	MsgTypeRaw MsgType = iota
 	MsgTypeScanned
@@ -31,15 +32,15 @@ type Radio struct {
 
 type Message struct {
 	Type MsgType
-	Msg string
+	Msg  string
 }
 
 // objective
 type Signal struct {
-	ID        string
-	Pos       Pos
-	Frequency float64
-	Power     float64
+	ID         string
+	Pos        Pos
+	Frequency  float64
+	Power      float64
 	RawMessage *Message
 }
 
@@ -90,8 +91,7 @@ type World struct {
 	Grid          [][]Tile
 
 	Player   *Settlement
-	Entities []*Settlement
-	Signals  []*Signal
+	Entities []*Settlement // including the player
 
 	CAActived bool // CA for central antenna
 
