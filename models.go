@@ -27,7 +27,6 @@ type Radio struct {
 	ScanRange int
 	SendRange int
 	Cost      int
-	Signal    *Signal // set to nil if not sending
 }
 
 type Message struct {
@@ -92,6 +91,7 @@ type World struct {
 
 	Player   *Settlement
 	Entities []*Settlement // including the player
+	Signals  []*Signal
 
 	CAActived bool // CA for central antenna
 

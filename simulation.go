@@ -1,12 +1,14 @@
 package main
 
 func NewWorld() *World {
-	p := Settlement{
+	//temporary
+	//for end-to-end demo
+	p := Settlement {
 		ID:         "player",
 		Pos:        Pos{30, 20},
 		Population: 100,
 		Supplies:   100,
-		Radio: &Radio{
+		Radio: &Radio {
 			ScanRange: 2,
 		},
 	}
@@ -21,6 +23,15 @@ func NewWorld() *World {
 		Player:   &p,
 		Entities: []*Settlement{&p},
 		Grid:     g,
+		Signals:  []*Signal{
+			&Signal {
+				Pos: Pos{31, 21},
+				RawMessage: &Message{
+					Type: MsgTypeRaw,
+					Msg: "hello",
+				},
+			},
+		},
 	}
 }
 
@@ -40,7 +51,9 @@ func (w *World) NextDay() {
 }
 
 func (w *World) refreshSignal(s *Settlement) {
+	/*
 	s.Radio.Signal = nil // ^^
+	*/
 }
 
 func (w *World) settlePopulation(s *Settlement) {}

@@ -31,18 +31,15 @@ func HandleCommand(w *World, input string) {
 }
 
 func cmdScan(w *World) {
-	/*
-	   scanned := RadioScan(w, w.Player)
+	scanned := RadioScan(w, w.Player)
 
-	   	if len(scanned) == 0 {
-	   		fmt.Println("No signals detected")
-	   	} else {
-
-	   		for i, s := range(scanned) {
-	   			fmt.Print("%d: %s\n", i, s.RawMessage.Msg)
-	   		}
-	   	}
-	*/
+	if len(scanned) == 0 {
+		fmt.Println("No signals detected")
+	} else {
+		for _, s := range(scanned) {
+			fmt.Printf("at (%d,%d): %s\n", s.Pos.X, s.Pos.Y, s.RawMessage.Msg)
+		}
+	}
 }
 
 func cmdDecode(w *World, args []string) {}
