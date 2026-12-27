@@ -8,6 +8,7 @@ func NewWorld() *World {
 		Pos:        Pos{30, 20},
 		Population: 100,
 		Supplies:   100,
+		Stamina:    2,
 		Radio: &Radio{
 			ScanRange: 2,
 		},
