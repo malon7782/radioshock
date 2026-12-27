@@ -31,6 +31,8 @@ func HandleCommand(w *World, input string) {
 	}
 }
 
+// ------SCAN---------
+
 func cmdScan(w *World) {
 	if w.Player.Stamina < 1 {
 		fmt.Println("You've run out of stamina.")
@@ -43,23 +45,35 @@ func cmdScan(w *World) {
 	if len(scanned) == 0 {
 		fmt.Println("No signals detected.")
 	} else {
-		for _, s := range scanned {
-			fmt.Printf("at (%d,%d): %s\n", s.Pos.X, s.Pos.Y, s.RawMessage.Msg)
+		for i, s := range scanned {
+			fmt.Printf("[%d] freq: %.1f\n", i, s.Frequency)
 		}
 	}
 }
 
-func radioScan(w *World, s *Settlement) []*Signal {
-	var res []*Signal
+func radioScan(w *World, s *Settlement) []ScannedSignal {
+	var res []ScannedSignal
 	for _, sig := range w.Signals {
 		dx := float64(sig.Pos.X - s.Pos.X)
 		dy := float64(sig.Pos.Y - s.Pos.Y)
-		if math.Hypot(dx, dy) <= float64(s.Radio.ScanRange) {
-			res = append(res, sig)
+		if math.Hypot(dx, dy) >= float64(s.Radio.ScanRange) {
+			continue
 		}
+		res = append(res, ScannedSignal{
+			ID:        sig.ID,
+			Frequency: sig.Frequency,
+			/*
+				Angle: blurAngle(),
+				Strength: blurStrength(),
+				Message: blurMessage(), 这个函数应该是多功能的
+			*/
+		})
 	}
+	s.ScannedSignals = res
 	return res
 }
+
+// ---------------------
 
 func cmdDecode(w *World, args []string) {}
 
