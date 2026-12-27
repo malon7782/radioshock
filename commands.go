@@ -26,6 +26,8 @@ func HandleCommand(w *World, input string) {
 	case "end":
 		w.NextDay()
 		fmt.Printf("Day %d.\n", w.Day)
+	case "debug":
+		cmdDebug(w, args)
 	default:
 		fmt.Println("scan | decode <idx> | send <freq> <msg> | end")
 	}
@@ -82,3 +84,13 @@ func cmdSend(w *World, args []string) {}
 func cmdMove(w *World, args []string) {}
 
 func cmdUpgradeGenerator(w *World) {}
+
+func cmdDebug(w *World, args []string) {
+	if len(args) != 0 && args[0] == "sig" {
+		for _, sig := range w.Signals {
+			fmt.Printf("[DEBUG] raw at (%d,%d): %s\n",
+				sig.Pos.X, sig.Pos.Y,
+				sig.RawMessage.Msg)
+		}
+	}
+}
