@@ -1,13 +1,5 @@
 package main
 
-type MsgType int
-
-const (
-	MsgTypeRaw MsgType = iota
-	MsgTypeScanned
-	MsgTypeDecoded
-)
-
 type Pos struct {
 	Y, X int
 }
@@ -29,18 +21,13 @@ type Radio struct {
 	Cost      int
 }
 
-type Message struct {
-	Type MsgType
-	Msg  string
-}
-
 // objective
 type Signal struct {
 	ID         string
 	Pos        Pos
 	Frequency  float64
 	Power      float64
-	RawMessage *Message
+	Message string
 }
 
 // subjective
@@ -54,13 +41,13 @@ type ScannedSignal struct {
 	Frequency float64
 	Angle     float64
 	Strength  float64
-	Message   *Message
+	Message   string
 }
 
 type DecodedSignal struct {
 	ID        string
 	Frequency float64
-	Message   *Message
+	Message   string
 }
 
 //---
@@ -71,7 +58,7 @@ type Settlement struct {
 	Frequency float64
 
 	Population int
-	SettledPop float64 // gradually appraoch Pop
+	SettledPop float64 // gradually approach Pop
 	Supplies   int
 	Unrest     int
 

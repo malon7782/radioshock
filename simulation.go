@@ -27,10 +27,7 @@ func NewWorld() *World {
 		Signals: []*Signal{
 			&Signal{
 				Pos: Pos{31, 21},
-				RawMessage: &Message{
-					Type: MsgTypeRaw,
-					Msg:  "hello",
-				},
+				Message: "h3llo",
 			},
 		},
 	}

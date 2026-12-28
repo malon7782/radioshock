@@ -3,7 +3,6 @@ package main
 
 import (
 	"fmt"
-	"math"
 	"strings"
 )
 
@@ -53,28 +52,6 @@ func cmdScan(w *World) {
 	}
 }
 
-func radioScan(w *World, s *Settlement) []ScannedSignal {
-	var res []ScannedSignal
-	for _, sig := range w.Signals {
-		dx := float64(sig.Pos.X - s.Pos.X)
-		dy := float64(sig.Pos.Y - s.Pos.Y)
-		if math.Hypot(dx, dy) >= float64(s.Radio.ScanRange) {
-			continue
-		}
-		res = append(res, ScannedSignal{
-			ID:        sig.ID,
-			Frequency: sig.Frequency,
-			/*
-				Angle: blurAngle(),
-				Strength: blurStrength(),
-				Message: blurMessage(), 这个函数应该是多功能的
-			*/
-		})
-	}
-	s.ScannedSignals = res
-	return res
-}
-
 // ---------------------
 
 func cmdDecode(w *World, args []string) {}
@@ -90,7 +67,7 @@ func cmdDebug(w *World, args []string) {
 		for _, sig := range w.Signals {
 			fmt.Printf("[DEBUG] raw at (%d,%d): %s\n",
 				sig.Pos.X, sig.Pos.Y,
-				sig.RawMessage.Msg)
+				sig.Message)
 		}
 	}
 }

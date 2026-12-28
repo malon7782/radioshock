@@ -4,17 +4,27 @@ var dir4 = [4]Pos {
 	{0, -1}, {0, 1}, {1, 0}, {-1, 0},
 }
 
-func ScanSignal(s *Signal) *Signal {
-	t := *s
-	t.RawMessage.Type = MsgTypeScanned
-//	t.RawMessage.Msg = somehow distorted
-	return &t
+func blurMessage(s string) string {
+	return s
 }
 
-func RadioScan(w *World, carrier *Settlement) []*Signal {
+func scanSignal(s *Signal) ScannedSignal {
+	t := ScannedSignal {
+		ID: s.ID,
+		Frequency: s.Frequency,
+		Message: blurMessage(s.Message),
+		/*
+		Angle: blurAngle(),
+		Strength: blurStrength(),
+		*/
+	}
+	return t
+}
+
+func radioScan(w *World, carrier *Settlement) []ScannedSignal {
 	r := carrier.Radio.ScanRange
 	p := carrier.Pos
-	scanned := make([]*Signal, 0, 10)
+	scanned := make([]ScannedSignal, 0, 10)
 
 	for _, e := range w.Signals {
 		if e == nil {
@@ -25,9 +35,10 @@ func RadioScan(w *World, carrier *Settlement) []*Signal {
 		if dy < 0 { dy *= -1 }
 		if dx < 0 { dx *= -1 }
 		if dx + dy <= r {
-			scanned = append(scanned, ScanSignal(e))
+			scanned = append(scanned, scanSignal(e))
 		}
 	}
 	
+	carrier.ScannedSignals = scanned
 	return scanned
 }
