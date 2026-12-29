@@ -27,7 +27,6 @@ func NewWorld() *World {
 		Signals: []*Signal{
 			&Signal{
 				Pos: Pos{31, 21},
-				Message: "h3llo",
 			},
 		},
 	}

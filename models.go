@@ -27,7 +27,7 @@ type Signal struct {
 	Pos        Pos
 	Frequency  float64
 	Power      float64
-	Message string
+	Message    Msg
 }
 
 // subjective
@@ -41,13 +41,13 @@ type ScannedSignal struct {
 	Frequency float64
 	Angle     float64
 	Strength  float64
-	Message   string
+	Message   Msg
 }
 
 type DecodedSignal struct {
 	ID        string
 	Frequency float64
-	Message   string
+	Message   Msg
 }
 
 //---
