@@ -5,7 +5,7 @@ func NewWorld() *World {
 	//for end-to-end demo
 	p := Settlement{
 		ID:         "player",
-		Pos:        Pos{30, 20},
+		Pos:        Pos{20, 30},
 		Population: 100,
 		Supplies:   100,
 		Stamina:    2,
@@ -26,7 +26,7 @@ func NewWorld() *World {
 		Grid:     g,
 		Signals: []*Signal{
 			&Signal{
-				Pos:       Pos{31, 22},
+				Pos:       Pos{22, 31},
 				Power:     5.0,
 				BeamWidth: 60.0,
 				Angle:     225.0,

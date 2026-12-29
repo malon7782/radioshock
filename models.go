@@ -1,7 +1,7 @@
 package main
 
 type Pos struct {
-	Y, X int
+	X, Y int
 }
 
 type Tile struct {
