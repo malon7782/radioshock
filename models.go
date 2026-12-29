@@ -15,19 +15,19 @@ type Genarator struct {
 }
 
 type Radio struct {
-	Level     int
-	ScanRange int
-	SendRange int
-	Cost      int
+	Level int
+	Cost  int
 }
 
 // objective
 type Signal struct {
-	ID         string
-	Pos        Pos
-	Frequency  float64
-	Power      float64
-	Message    Msg
+	ID        string
+	Pos       Pos
+	Frequency float64
+	Power     float64
+	Angle     float64
+	BeamWidth float64 //fixed 45 degrees for the player
+	Message   Msg
 }
 
 // subjective

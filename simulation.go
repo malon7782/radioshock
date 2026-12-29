@@ -10,7 +10,7 @@ func NewWorld() *World {
 		Supplies:   100,
 		Stamina:    2,
 		Radio: &Radio{
-			ScanRange: 2,
+			Level: 2,
 		},
 	}
 	g := make([][]Tile, 100)
@@ -26,7 +26,18 @@ func NewWorld() *World {
 		Grid:     g,
 		Signals: []*Signal{
 			&Signal{
-				Pos: Pos{31, 21},
+				Pos:       Pos{31, 22},
+				Power:     5.0,
+				BeamWidth: 60.0,
+				Angle:     225.0,
+				Frequency: 1026,
+			},
+			&Signal{
+				Pos:       Pos{0, 0},
+				Power:     20.0,
+				BeamWidth: 360.0,
+				Angle:     0.0,
+				Frequency: 1032,
 			},
 		},
 	}

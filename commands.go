@@ -3,6 +3,7 @@ package main
 
 import (
 	"fmt"
+	"strconv"
 	"strings"
 )
 
@@ -49,7 +50,7 @@ func cmdScan(w *World) {
 		fmt.Println("No signals detected.")
 	} else {
 		for i, s := range scanned {
-			fmt.Printf("[%d] freq: %.1f\n", i, s.Frequency)
+			fmt.Printf("[%.1f #%d] %.1fdB %.1f°\n", s.Frequency, i, s.Strength, s.Angle)
 		}
 	}
 }
@@ -61,10 +62,10 @@ func cmdDecode(w *World, args []string) {}
 func cmdSend(w *World, args []string) {}
 
 func cmdHelp(args []string) {
-	if (len(args) < 1) {
+	if len(args) < 1 {
 		return
 	}
-	if (args[0] == "msg") {
+	if args[0] == "msg" {
 		fmt.Println(`a message includes a head, zero or more sections of body, and a tail.
 every section is a 5-digit code, their meaning listed below:
 HEAD
@@ -100,11 +101,22 @@ func cmdMove(w *World, args []string) {}
 func cmdUpgradeGenerator(w *World) {}
 
 func cmdDebug(w *World, args []string) {
-	if len(args) != 0 && args[0] == "sig" {
+	if len(args) == 0 {
+		return
+	}
+	if args[0] == "sig" {
 		for _, sig := range w.Signals {
 			fmt.Printf("[DEBUG] raw at (%d,%d): %s\n",
 				sig.Pos.X, sig.Pos.Y,
 				sig.Message)
+		}
+	}
+	if args[0] == "lvlup" {
+		if args[1] == "" {
+			return
+		} else {
+			lvl, _ := strconv.Atoi(args[1])
+			w.Player.Radio.Level += lvl
 		}
 	}
 }
