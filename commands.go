@@ -27,8 +27,10 @@ func HandleCommand(w *World, input string) {
 		fmt.Printf("Day %d.\n", w.Day)
 	case "debug":
 		cmdDebug(w, args)
+	case "help":
+		cmdHelp(args)
 	default:
-		fmt.Println("scan | decode <idx> | send <freq> <msg> | end")
+		fmt.Println("scan | decode <idx> | send <freq> <msg> | end | help")
 	}
 }
 
@@ -57,6 +59,41 @@ func cmdScan(w *World) {
 func cmdDecode(w *World, args []string) {}
 
 func cmdSend(w *World, args []string) {}
+
+func cmdHelp(args []string) {
+	if (len(args) < 1) {
+		return
+	}
+	if (args[0] == "msg") {
+		fmt.Println(`a message includes a head, zero or more sections of body, and a tail.
+every section is a 5-digit code, their meaning listed below:
+HEAD
+	KIISS
+	K = kind, II = sender ID, 01-99, 00 means anonymous, SS = 00-99, counts up per sender modulo 100
+K
+	1 = status
+	2 = trade
+	3 = request
+	4 = reply
+	5 = warning
+BODY
+	DDDDC
+	D = data digits, C = check digit, sum of four data digits modulo 10
+	DDDD hols one of the meanings:
+		quantity, 0000-9998, 9999 means withheld by sender
+		position, XXYY, each 00-99
+		reference, IISS, the sender id and the serial number of an earlier message
+		code, a value from the code table below
+BODY layout per kind
+	kind       group 1   group2    group3
+	1 status   supplies  position
+	2 trade
+	3 request
+	4 reply
+	5 warning
+		`)
+	}
+}
 
 func cmdMove(w *World, args []string) {}
 
