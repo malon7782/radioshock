@@ -1,6 +1,5 @@
 package main
 
-
 // i have no idea about this.
 
 type Msg struct {
