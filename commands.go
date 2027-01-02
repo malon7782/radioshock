@@ -65,57 +65,41 @@ func cmdHelp(args []string) {
 	if len(args) < 1 {
 		return
 	}
-	if args[0] == "msg" {
-		fmt.Println(`a message includes two or more sections, HEAD + BODY groups (1 or more)
-e.g. HEAD BODY1 BODY2 ...
-every section is a 5-digit code, their meaning listed below:
-
-HEAD
-	format: KIISS
-	meaning: K = kind, II = sender ID, 01-99, 00 means anonymous, SS = 00-99, counts up per sender modulo 100
-K
-	1 = status
-	2 = trade
-	3 = request
-	4 = reply
-	5 = warning
-
-BODY
-	format: DDDDC
-	meaning: D = data digits, C = check digit, sum of four data digits modulo 10
-	DDDD hols one of the meanings:
-		quantity, 0000-9999
-		position, XXYY, each 00-99
-		reference, IISS, the sender id and the serial number of an earlier message
-		code, a value from the code table below
-	DDDD=XXXX means withheld by sender
-
-BODY layout per kind
-	kind       body 1       body 2       body 3  body 4
-	1 status   supplies     population   power   position
-	2 trade    item code    amount       bid
-	3 reply    reference    answer code  n/a
-	4 warning  hazard code  location     days until impact  
-
-CODE table
-	item code
-		0000 supplies
-		0001 people
-		0002 power
-	answer code
-		0000 yes
-		0001 no
-		0002 say again
-	hazard code
-		0000 cannonball
-		0001 war declaration
-
-SAMPLE
-	settlement 01 sent the second message about status
-	10102 01001 00516 XXXXX 10202
-	this message says they have 100 amount of supplies, 51 people of popluation, would
-	not disclose power amount and are at position (10,20)
-		`)
+	if len(args) == 1 && args[0] == "msg" {
+		fmt.Println("Your radio is a real clanker. You'll have to speak his language.")
+		fmt.Println("But no worries. I'll walk you through this.")
+		fmt.Println("The radio only accepts numbers. A single message includes zero or more groups, and each is a six digit group.")
+		fmt.Println("The first digit of a group indicates the kind of the group, followed by four data digits, and finally a check digit.")
+		fmt.Println("A check digit is the sum of the rest digits, modulo 10.")
+		fmt.Println("For the correspondence of kind to format, refer to `help msg kind`.")
+		fmt.Println("In it you will see terms like verb, hazard and item. Refer to `help msg <term>` for the correspondence of term to meaning.")
+		fmt.Println("If you still feel confused, refer to `help msg example` for samples")
+	} else if args[0] == "msg" {
+		switch args[1] {
+		case "kind":
+			for i, s := range(MsgKind) {
+				fmt.Printf("%d%s\n", i, s)
+			}
+		case "verb":
+			fmt.Println("VV in a kind 1 group. a verb opens a clause.")
+			for i, s := range(MsgVerb) {
+				fmt.Printf("digits = %02d (%s): %s\n", i, s, VerbElb[i])
+			}
+		case "hazard":
+			fmt.Println("HH in a kind 7 group.")
+			for i, s := range(MsgHazard) {
+				fmt.Printf("digit = %d: %s\n", i, s)
+			}
+		case "item":
+			fmt.Println("CC in a kind 8 group.")
+			for i, s := range(MsgItem) {
+				fmt.Printf("digit = %d: %s\n", i, s)
+			}
+		case "sample":
+			fmt.Println("settlement 01 (serial 05, day 4) proposes to settlement 07: 10 people for one generator upgrade.")
+			fmt.Println("001056             102070       500106     101079        801010             904069")
+			fmt.Println("from 01 serial 05  offer to 07  10 people  want from 07  item 01 amount 01  day 04 6 groups")
+		}
 	}
 }
 
